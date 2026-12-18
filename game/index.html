@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIPFATE — Double-Faced Card Duels</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⟳%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg-glow"></div>
+
+  <!-- ============ COVER / TITLE ============ -->
+  <section id="screen-cover" class="screen">
+    <div class="cover-left">
+      <div class="eyebrow">A DOUBLE-FACED CARD DUEL</div>
+      <h1 class="logo">FLIP<span>FATE</span></h1>
+      <p class="tagline">EVERY CARD HAS TWO FACES</p>
+      <p class="cover-sub">Play one face now. The other face flips over
+        and decides your next turn.</p>
+      <div class="cover-actions">
+        <button id="btn-play" class="btn btn-gold">▶&nbsp; DUEL</button>
+        <button id="btn-codex" class="btn">▦&nbsp; CODEX · 192</button>
+        <button id="btn-feats" class="btn">★&nbsp; FEATS · 48</button>
+        <button id="btn-how" class="btn">?&nbsp; HOW TO PLAY</button>
+      </div>
+      <div class="cover-stats" id="cover-stats"></div>
+    </div>
+    <div class="cover-right">
+      <div class="hero-card" id="hero-card" title="Click to flip">
+        <div class="hero-half hero-fire">
+          <div class="hero-icon">🔥</div>
+          <div class="hero-face-name">EMBER EDGE</div>
+          <div class="hero-face-text">Deal <b>9</b> damage.<br>Apply <b>2 Burn</b>.</div>
+          <div class="hero-face-tag">PLAY THIS FACE →</div>
+        </div>
+        <div class="hero-seam"><span class="hero-flip">⟳</span></div>
+        <div class="hero-half hero-ice">
+          <div class="hero-icon">❄️</div>
+          <div class="hero-face-name">FROST VEIL</div>
+          <div class="hero-face-text">Gain <b>11 Block</b>.<br>Draw <b>1</b> card.</div>
+          <div class="hero-face-tag">← FIRES NEXT TURN</div>
+        </div>
+        <div class="hero-cost">1</div>
+      </div>
+      <div class="hero-caption">one card · two fates · click it</div>
+    </div>
+  </section>
+
+  <!-- ============ DECK / MODE SELECT ============ -->
+  <section id="screen-select" class="screen hidden">
+    <header class="bar">
+      <button class="btn btn-small" data-back="cover">← BACK</button>
+      <h2>CHOOSE YOUR FATE</h2>
+      <div class="bar-note">6 decks · 4 modes · 16 bosses</div>
+    </header>
+    <div class="mode-row" id="mode-row"></div>
+    <div class="deck-grid" id="deck-grid"></div>
+    <div class="select-foot">
+      <div id="select-summary"></div>
+      <button id="btn-start" class="btn btn-gold btn-big">BEGIN THE DUEL →</button>
+    </div>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="screen-battle" class="screen hidden">
+    <header class="bar battle-bar">
+      <button class="btn btn-small" id="btn-quit">✕ QUIT</button>
+      <div id="battle-title"></div>
+      <div class="bar-note" id="battle-seed"></div>
+    </header>
+
+    <div id="boss-zone">
+      <div id="boss-portrait"></div>
+      <div id="boss-info">
+        <div id="boss-name"></div>
+        <div id="boss-sub"></div>
+        <div class="hpbar boss-hp"><div id="boss-hp-fill"></div><span id="boss-hp-text"></span></div>
+        <div id="boss-status" class="status-row"></div>
+      </div>
+      <div id="intent-box">
+        <div class="intent-label">NEXT MOVE</div>
+        <div id="intent-icon">⚔️</div>
+        <div id="intent-text"></div>
+      </div>
+    </div>
+
+    <div id="mid-zone">
+      <div id="fate-zone">
+        <div class="zone-label">⟳ FATE — flips &amp; fires next turn</div>
+        <div id="fate-cards"></div>
+      </div>
+      <div id="log-zone"><div id="log"></div></div>
+      <div id="pile-zone">
+        <div class="pile" id="pile-draw"><b id="draw-count">0</b><span>DRAW</span></div>
+        <div class="pile" id="pile-discard"><b id="discard-count">0</b><span>DISCARD</span></div>
+      </div>
+    </div>
+
+    <div id="player-zone">
+      <div id="player-info">
+        <div class="hpbar player-hp"><div id="player-hp-fill"></div><span id="player-hp-text"></span></div>
+        <div id="player-status" class="status-row"></div>
+        <div id="energy-orbs"></div>
+      </div>
+      <div id="hand"></div>
+      <div id="turn-zone">
+        <div id="turn-label">TURN 1</div>
+        <button id="btn-end" class="btn btn-gold">END TURN ⟳</button>
+        <div id="hint-line">Click a card, then choose its face.<br>Keys 1–7 select · F / B play a face · Space ends turn</div>
+      </div>
+    </div>
+    <div id="floaters"></div>
+  </section>
+
+  <!-- ============ CODEX ============ -->
+  <section id="screen-codex" class="screen hidden">
+    <header class="bar">
+      <button class="btn btn-small" data-back="cover">← BACK</button>
+      <h2>THE CODEX</h2>
+      <div class="bar-note" id="codex-count"></div>
+    </header>
+    <div class="spec-banner">
+      <div><b>192</b><span>CARDS</span></div>
+      <div><b>16</b><span>BOSSES</span></div>
+      <div><b>6</b><span>DECKS</span></div>
+      <div><b>48</b><span>FEATS</span></div>
+      <div><b>4</b><span>MODES</span></div>
+      <div class="spec-hook">every card has two faces ⟳</div>
+    </div>
+    <div class="codex-tabs">
+      <button class="btn btn-small tab on" data-tab="cards">CARDS</button>
+      <button class="btn btn-small tab" data-tab="bosses">BOSSES</button>
+      <button class="btn btn-small tab" data-tab="decks">DECKS</button>
+      <span class="codex-filter" id="codex-filter"></span>
+    </div>
+    <div id="codex-body"></div>
+  </section>
+
+  <!-- ============ FEATS ============ -->
+  <section id="screen-feats" class="screen hidden">
+    <header class="bar">
+      <button class="btn btn-small" data-back="cover">← BACK</button>
+      <h2>48 FEATS</h2>
+      <div class="bar-note" id="feats-count"></div>
+    </header>
+    <div id="feats-grid"></div>
+  </section>
+
+  <!-- ============ OVERLAY ============ -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-icon">🏆</div>
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-choices"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
