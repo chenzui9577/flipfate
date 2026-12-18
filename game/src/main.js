@@ -81,7 +81,7 @@ function sfx(kind) {
 }
 
 // ---------- screens ----------
-const SCREENS = ['cover', 'select', 'battle', 'codex', 'feats'];
+const SCREENS = ['cover', 'select', 'battle', 'codex', 'feats', 'proof'];
 function show(name) {
   for (const s of SCREENS) $('screen-' + s).classList.toggle('hidden', s !== name);
   $('status').textContent = name;
@@ -110,7 +110,8 @@ $('hero-card').addEventListener('click', () => {
 $('btn-play').addEventListener('click', () => { sfx('click'); renderSelect(); show('select'); });
 $('btn-codex').addEventListener('click', () => { sfx('click'); openCodex('cards'); });
 $('btn-feats').addEventListener('click', () => { sfx('click'); renderFeats(); show('feats'); });
-$('btn-how').addEventListener('click', () => { sfx('click'); showHow(); });
+$('btn-how').addEventListener('click', () => { sfx('click'); show('proof'); });
+$('btn-proof-duel').addEventListener('click', () => { sfx('click'); renderSelect(); show('select'); });
 
 // ---------- select ----------
 let selMode = 'campaign', selDeck = 'pyre-frost';
@@ -496,7 +497,7 @@ function renderBattle() {
   $('intent-text').textContent = G.intent.text;
   $('fate-cards').innerHTML = G.fate.length
     ? G.fate.map((f) => `<div class="fate-chip" style="border-color:${f.c2}">
-        <span class="f-icon">${f.icon}</span><span>${f.name}<small>${f.text.replace(/<[^>]+>/g, '')}</small></span></div>`).join('')
+        <span class="f-icon">${f.icon}</span><span><span class="f-next">NEXT TURN ⟳</span> ${f.name}<small>${f.text.replace(/<[^>]+>/g, '')}</small></span></div>`).join('')
     : '<div class="fate-empty">Play a card — its other face lands here, flipped, and fires next turn.</div>';
   $('draw-count').textContent = G.drawPile.length;
   $('discard-count').textContent = G.discard.length;
@@ -665,7 +666,25 @@ function renderCodex() {
   if (codexTab === 'cards') {
     const list = CARDS.filter((c) => codexFilter === 'all' || c.suit === codexFilter);
     $('codex-count').textContent = `${list.length} double-faced cards shown`;
-    body.innerHTML = '<div class="mini-grid">' + list.map((c) =>
+    const featured = ['ember-17', 'thorn-17', 'storm-17', 'shadow-17']
+      .map((id) => CARDS.find((c) => c.id === id));
+    const pairHtml = '<div class="pair-strip">' + featured.map((c) => `
+      <div class="pair-card">
+        <div class="pair-half" style="background:linear-gradient(160deg,${c.front.c2},${c.front.c1})">
+          <span class="pair-when">① NOW</span>
+          <div class="face-head"><span class="face-icon">${c.front.icon}</span>
+          <span class="face-name">${c.front.name}</span></div>
+          <div class="face-text">${c.front.text}</div>
+        </div>
+        <div class="pair-seam">⟳</div>
+        <div class="pair-half" style="background:linear-gradient(160deg,${c.back.c2},${c.back.c1})">
+          <span class="pair-when">② NEXT TURN</span>
+          <div class="face-head"><span class="face-icon">${c.back.icon}</span>
+          <span class="face-name">${c.back.name}</span></div>
+          <div class="face-text">${c.back.text}</div>
+        </div>
+      </div>`).join('') + '</div>';
+    body.innerHTML = pairHtml + '<div class="mini-grid">' + list.map((c) =>
       `<div class="mini-card" title="${c.rarity} · cost ${c.cost}">${faceHtml(c.front)}${faceHtml(c.back)}</div>`
     ).join('') + '</div>';
   } else if (codexTab === 'bosses') {
@@ -732,6 +751,8 @@ if (SHOT === 'battle' || SHOT === 'boss') {
   const idx2 = G.hand.findIndex((c) => c.cost <= G.energy);
   if (idx2 >= 0) G.selected = idx2;
   renderBattle();
+} else if (SHOT === 'proof') {
+  show('proof');
 } else if (SHOT === 'codex') {
   openCodex('cards');
 } else if (SHOT === 'feats') {

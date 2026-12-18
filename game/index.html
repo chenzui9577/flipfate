@@ -33,18 +33,18 @@
           <div class="hero-icon">🔥</div>
           <div class="hero-face-name">EMBER EDGE</div>
           <div class="hero-face-text">Deal <b>9</b> damage.<br>Apply <b>2 Burn</b>.</div>
-          <div class="hero-face-tag">PLAY THIS FACE →</div>
+          <div class="hero-face-tag">① NOW — PLAY THIS FACE</div>
         </div>
         <div class="hero-seam"><span class="hero-flip">⟳</span></div>
         <div class="hero-half hero-ice">
           <div class="hero-icon">❄️</div>
           <div class="hero-face-name">FROST VEIL</div>
           <div class="hero-face-text">Gain <b>11 Block</b>.<br>Draw <b>1</b> card.</div>
-          <div class="hero-face-tag">← FIRES NEXT TURN</div>
+          <div class="hero-face-tag">② NEXT TURN — THIS FIRES</div>
         </div>
         <div class="hero-cost">1</div>
       </div>
-      <div class="hero-caption">one card · two fates · click it</div>
+      <div class="hero-caption">play ① now ⟳ ② fires next turn · click it</div>
     </div>
   </section>
 
@@ -88,7 +88,7 @@
 
     <div id="mid-zone">
       <div id="fate-zone">
-        <div class="zone-label">⟳ FATE — flips &amp; fires next turn</div>
+        <div class="zone-label">⟳ FATE — NEXT TURN these faces fire automatically</div>
         <div id="fate-cards"></div>
       </div>
       <div id="log-zone"><div id="log"></div></div>
@@ -112,6 +112,55 @@
       </div>
     </div>
     <div id="floaters"></div>
+  </section>
+
+  <!-- ============ PROOF: HOW A FLIP WORKS ============ -->
+  <section id="screen-proof" class="screen hidden">
+    <header class="bar">
+      <button class="btn btn-small" data-back="cover">← BACK</button>
+      <h2>HOW A FLIP WORKS</h2>
+      <div class="bar-note">one play · two turns of consequences</div>
+    </header>
+    <div class="proof-row">
+      <div class="proof-frame">
+        <div class="proof-step">TURN 1 — YOU PLAY A FACE</div>
+        <div class="proof-card proof-fire">
+          <div class="proof-icon">🔥</div>
+          <div class="proof-name">EMBER EDGE</div>
+          <div class="proof-text">Deal <b>9</b> damage.<br>Apply <b>2 Burn</b>.</div>
+          <div class="proof-tag">① NOW</div>
+        </div>
+        <div class="proof-caption">Boss ♥ 63 → <b>54</b></div>
+      </div>
+      <div class="proof-arrow">⟳<span>flips over</span></div>
+      <div class="proof-frame">
+        <div class="proof-step">THE OTHER FACE WAITS IN FATE</div>
+        <div class="proof-card proof-ice proof-waiting">
+          <div class="proof-icon">❄️</div>
+          <div class="proof-name">FROST VEIL</div>
+          <div class="proof-text">Gain <b>11 Block</b>.<br>Draw <b>1</b> card.</div>
+          <div class="proof-tag proof-tag-next">② NEXT TURN</div>
+        </div>
+        <div class="proof-caption">You end the turn. Fate holds it.</div>
+      </div>
+      <div class="proof-arrow">▶<span>auto-fires</span></div>
+      <div class="proof-frame">
+        <div class="proof-step">TURN 2 — IT FIRES BY ITSELF</div>
+        <div class="proof-card proof-ice">
+          <div class="proof-icon">🛡️</div>
+          <div class="proof-name">+11 BLOCK</div>
+          <div class="proof-text">The boss's big hit<br>lands on ice, not you.</div>
+          <div class="proof-tag">AUTOMATIC</div>
+        </div>
+        <div class="proof-caption">Attack now. Guard next turn.<br><b>Every card is two decisions.</b></div>
+      </div>
+    </div>
+    <div class="proof-rules">
+      <span>⚡ 3 Energy a turn</span><span>🎴 5 fresh cards</span>
+      <span>👁️ Boss intent is telegraphed</span><span>🔥 Burn · 🐍 Venom · 🌑 Weak · 💪 Strength</span>
+      <span>🏰 16 bosses · draft after each win</span>
+      <button id="btn-proof-duel" class="btn btn-gold">▶ DUEL</button>
+    </div>
   </section>
 
   <!-- ============ CODEX ============ -->
